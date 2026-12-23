@@ -49,7 +49,7 @@ The project demonstrates frontend craftsmanship: layout, animation, state manage
 
 ### Checkout
 
-<img src="preview-4.png" width="420" alt="Checkout recipient and delivery"> &nbsp; <img src="preview-5.png" width="420" alt="Checkout address and payment">
+<img src="preview-4.png" width="410" alt="Checkout recipient and delivery"> &nbsp; <img src="preview-5.png" width="410" alt="Checkout address and payment">
 
 </div>
 
