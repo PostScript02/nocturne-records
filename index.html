@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- [I18N] Добавлен data-i18n для <title> и data-i18n-content для meta description -->
+  <title data-i18n="meta.title">NOCTURNE Records — Редкий винил для позднего вечера</title>
+  <meta
+    name="description"
+    data-i18n-content="meta.description"
+    content="NOCTURNE Records — небольшая лавка и личная полка редкого винила: первые прессы, японские издания с obi и тихие тиражи для тех, кто слушает альбомы до конца."
+  />
+  <meta name="theme-color" content="#0D0D0F" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <div class="vinyl-cursor" id="vinylCursor" aria-hidden="true">
+    <svg viewBox="0 0 26 26" width="26" height="26" fill="none">
+      <path
+        d="M3 2 L20 14 L12.2 15.1 L8.5 22 Z"
+        fill="#0D0D0F"
+        stroke="#0D0D0F"
+        stroke-width="2.8"
+        stroke-linejoin="round"
+      />
+      <path
+        class="vinyl-cursor__light"
+        d="M3 2 L12.2 15.1 L8.5 22 Z"
+        fill="#F7F1E3"
+      />
+      <path
+        class="vinyl-cursor__accent"
+        d="M3 2 L20 14 L12.2 15.1 Z"
+        fill="#F5A623"
+      />
+      <path
+        d="M3 2 L12.2 15.1"
+        stroke="#0D0D0F"
+        stroke-opacity="0.32"
+        stroke-width="0.9"
+      />
+    </svg>
+  </div>
+
+  <!-- [I18N] Разметка навигации и кнопок шапки переведена на data-i18n / data-i18n-aria-label -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#hero" class="logo" aria-label="NOCTURNE Records — на главную" data-i18n-aria-label="nav.logoAria">
+        <span class="logo__icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+            <circle cx="16" cy="16" r="14.5" stroke="currentColor" stroke-width="1.2" />
+            <circle cx="16" cy="16" r="10.2" stroke="currentColor" stroke-width="0.6" stroke-opacity="0.45" />
+            <circle cx="16" cy="16" r="6.8" stroke="currentColor" stroke-width="0.6" stroke-opacity="0.35" />
+            <circle cx="16" cy="16" r="4" fill="#F5A623" />
+            <circle cx="16" cy="16" r="1.2" fill="#0D0D0F" />
+          </svg>
+        </span>
+        <span class="logo__wordmark">
+          <span class="logo__name">NOCTURNE</span>
+          <span class="logo__sub">Records</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="mainNav" aria-label="Основная навигация" data-i18n-aria-label="nav.mainAria">
+        <ul class="nav__list">
+          <li><a href="#catalog" class="nav__link" data-i18n="nav.catalog">Каталог</a></li>
+          <li><a href="#collections" class="nav__link" data-i18n="nav.collections">Полки</a></li>
+          <li><a href="#about" class="nav__link" data-i18n="nav.about">О нас</a></li>
+          <li><a href="#contacts" class="nav__link" data-i18n="nav.contacts">Связаться</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <button
+          class="cart-btn"
+          id="cartToggle"
+          type="button"
+          aria-label="Открыть корзину"
+          data-i18n-aria-label="header.cartAria"
+          aria-controls="cartDrawer"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 7h12l1 13H5L6 7z" />
+            <path d="M9 7V6a3 3 0 0 1 6 0v1" />
+          </svg>
+          <span class="cart-btn__label" data-i18n="header.cart">Корзина</span>
+          <span class="cart-btn__count" id="cartCount" aria-live="polite">0</span>
+        </button>
+
+        <button
+          class="lang-btn"
+          id="langToggle"
+          type="button"
+          aria-label="Переключить язык на английский"
+          title="RU / EN"
+        >
+          <span class="lang-btn__opt is-active" data-lang-opt="ru">RU</span>
+          <span class="lang-btn__sep" aria-hidden="true">/</span>
+          <span class="lang-btn__opt" data-lang-opt="en">EN</span>
+        </button>
+
+        <button
+          class="burger"
+          id="burgerBtn"
+          type="button"
+          aria-label="Открыть меню"
+          data-i18n-aria-label="header.burgerAria"
+          aria-controls="mainNav"
+          aria-expanded="false"
+        >
+          <span class="burger__line"></span>
+          <span class="burger__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- [I18N] Все текстовые элементы и подписи Hero переведены на data-i18n* -->
+    <section class="hero" id="hero">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__glow hero__glow--amber" id="heroGlowAmber"></div>
+        <div class="hero__glow hero__glow--burgundy" id="heroGlowBurgundy"></div>
+        <div class="hero__grid-lines"></div>
+      </div>
+
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="eyebrow reveal" data-i18n-html="hero.eyebrow">
+            <span class="eyebrow__dot"></span>
+            Частная полка · Прессы 1963–1994
+          </p>
+
+          <h1 class="hero__title reveal" style="--delay: 0.08s" data-i18n-html="hero.title">
+            Пластинки, которые<br />
+            <em>хочется</em> дослушать
+          </h1>
+
+          <p class="hero__lead reveal" style="--delay: 0.16s" data-i18n-html="hero.lead">
+            Первые тиражи, японские издания с&nbsp;родной obi-лентой и&nbsp;переиздания
+            без лишнего глянца. Для тех вечеров, когда телефон уходит экраном вниз,
+            а&nbsp;в&nbsp;комнате остаётся только лампа и&nbsp;ровный шорох дорожки.
+          </p>
+
+          <div class="hero__cta reveal" style="--delay: 0.24s">
+            <a href="#catalog" class="btn btn--primary">
+              <span data-i18n="hero.ctaCatalog">Полистать каталог</span>
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M4 10h12M11 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="#collections" class="btn btn--ghost" data-i18n="hero.ctaCollections">Заглянуть на полки</a>
+          </div>
+
+          <div class="hero__meta reveal" style="--delay: 0.32s">
+            <div class="hero__stat">
+              <span class="hero__stat-value" data-i18n="hero.stat1Value">180 г</span>
+              <span class="hero__stat-label" data-i18n="hero.stat1Label">плотная тихая масса</span>
+            </div>
+            <div class="hero__stat-sep" aria-hidden="true"></div>
+            <div class="hero__stat">
+              <span class="hero__stat-value" data-i18n="hero.stat2Value">VG+ / NM</span>
+              <span class="hero__stat-label" data-i18n="hero.stat2Label">слушаем каждый диск лично</span>
+            </div>
+            <div class="hero__stat-sep" aria-hidden="true"></div>
+            <div class="hero__stat">
+              <span class="hero__stat-value" data-i18n="hero.stat3Value">Без лишнего</span>
+              <span class="hero__stat-label" data-i18n="hero.stat3Label">только то, что взяли бы себе</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__stage reveal" style="--delay: 0.18s">
+          <div class="turntable-wrapper" id="turntableWrapper">
+            <div class="turntable-halo" aria-hidden="true"></div>
+
+            <div
+              class="turntable"
+              id="turntable"
+              role="button"
+              tabindex="0"
+              aria-pressed="false"
+              aria-label="Включить или поставить на паузу текущую пластинку"
+              data-i18n-aria-label="hero.turntableAria"
+            >
+              <div class="turntable__platter-ring" aria-hidden="true"></div>
+
+              <div class="vinyl" id="heroVinyl">
+                <div class="vinyl__grooves"></div>
+                <div class="vinyl__sheen"></div>
+                <div class="vinyl__sheen vinyl__sheen--secondary"></div>
+                <div class="vinyl__rim"></div>
+
+                <div class="vinyl__label" id="heroVinylLabel">
+                  <svg class="vinyl__label-arc" viewBox="0 0 120 120" aria-hidden="true">
+                    <defs>
+                      <path id="labelTopArc" d="M 18,60 a 42,42 0 1,1 84,0" />
+                      <path id="labelBottomArc" d="M 102,60 a 42,42 0 1,1 -84,0" />
+                    </defs>
+                    <text fill="#0D0D0F" font-size="6.4" letter-spacing="1.6" font-weight="700">
+                      <textPath id="heroLabelTopText" href="#labelTopArc" startOffset="50%" text-anchor="middle">
+                        БАРХАТНЫЙ ТУМАН В ТОКИО
+                      </textPath>
+                    </text>
+                    <text fill="#241317" font-size="5.6" letter-spacing="1.4" font-weight="600">
+                      <textPath id="heroLabelBottomText" href="#labelBottomArc" startOffset="50%" text-anchor="middle">
+                        СТОРОНА А · ДЖАЗ · NCT-001
+                      </textPath>
+                    </text>
+                  </svg>
+                  <div class="vinyl__label-center">
+                    <span class="vinyl__label-rpm" id="heroVinylRpm">33⅓</span>
+                    <span class="vinyl__spindle"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tonearm" aria-hidden="true">
+                <div class="tonearm__base">
+                  <div class="tonearm__pivot"></div>
+                </div>
+                <div class="tonearm__arm">
+                  <div class="tonearm__counterweight"></div>
+                  <div class="tonearm__headshell">
+                    <span class="tonearm__stylus-glow"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="turntable__lamp" aria-hidden="true">
+                <span class="turntable__lamp-dot"></span>
+                <span class="turntable__lamp-text" id="heroVinylHint" data-i18n="hero.clickToListen">Нажми, чтобы послушать</span>
+              </div>
+            </div>
+
+            <div class="hero-deck" aria-label="Выбор пластинки и трека" data-i18n-aria-label="hero.deckAria">
+              <div class="hero-deck__head">
+                <div class="hero-deck__cover" id="heroCoverPreview" aria-hidden="true"></div>
+
+                <div class="hero-deck__info">
+                  <div class="hero-deck__meta-line">
+                    <span id="heroAlbumMeta">Джаз · 1967 · 33⅓ об/мин</span>
+                    <span class="hero-deck__counter" id="heroRecordIndex">01 / 04</span>
+                  </div>
+                  <div class="hero-deck__title" id="heroAlbumTitle">Бархатный туман в Токио</div>
+                  <div class="hero-deck__artist" id="heroAlbumArtist">Квартет Кэндзи Такахаси</div>
+                </div>
+              </div>
+
+              <div class="hero-deck__controls">
+                <button
+                  class="hero-play-btn"
+                  id="heroPlayBtn"
+                  type="button"
+                  aria-pressed="false"
+                  aria-label="Включить отрывок"
+                  data-i18n-aria-label="hero.playAria"
+                >
+                  <span class="hero-play-btn__icon hero-play-btn__icon--play" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor">
+                      <path d="M4 2.6l9.2 5.4L4 13.4V2.6z" />
+                    </svg>
+                  </span>
+                  <span class="hero-play-btn__icon hero-play-btn__icon--pause" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor">
+                      <rect x="3.2" y="2.6" width="3.2" height="10.8" rx="0.8" />
+                      <rect x="9.6" y="2.6" width="3.2" height="10.8" rx="0.8" />
+                    </svg>
+                  </span>
+                  <span id="heroPlayLabel" data-i18n="hero.listen">Слушать</span>
+                </button>
+
+                <div class="hero-deck__pager">
+                  <button class="hero-nav-btn" id="heroPrevRecord" type="button" aria-label="Предыдущая пластинка" data-i18n-aria-label="hero.prevRecordAria">
+                    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <path d="M10 3.5L5.5 8l4.5 4.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                  <div class="hero-dots" id="heroDots" role="group" aria-label="Переключение пластинок" data-i18n-aria-label="hero.dotsAria"></div>
+                  <button class="hero-nav-btn" id="heroNextRecord" type="button" aria-label="Следующая пластинка" data-i18n-aria-label="hero.nextRecordAria">
+                    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <path d="M6 3.5L10.5 8 6 12.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="hero-deck__now" aria-live="polite">
+                <div class="hero-deck__now-top">
+                  <span class="hero-deck__now-badge">
+                    <span class="hero-deck__eq" aria-hidden="true">
+                      <span></span><span></span><span></span><span></span>
+                    </span>
+                    <!-- [I18N] Начальный статус исправлен на «Готова», т.к. звук выключен до клика -->
+                    <span id="heroNowTag">Готова · 33⅓ об/мин</span>
+                  </span>
+                  <span class="hero-deck__time">
+                    <span id="heroTimeCurrent">0:00</span> / <span id="heroTimeTotal">0:34</span>
+                  </span>
+                </div>
+                <div class="hero-deck__track-line" id="heroCurrentTrack">
+                  Квартет Кэндзи Такахаси — Дождь в Синдзюку
+                </div>
+                <div class="hero-deck__progress" aria-hidden="true">
+                  <div class="hero-deck__progress-fill" id="heroProgressFill"></div>
+                </div>
+              </div>
+
+              <div class="hero-tracks" id="heroTrackList" role="group" aria-label="Треки текущей пластинки" data-i18n-aria-label="hero.trackListAria"></div>
+
+              <p class="hero-deck__sound-note" data-i18n="hero.soundNote">
+                Звук выключен, пока не нажмёшь Play. Отрывки синтезированы прямо в браузере (Web Audio API).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__scroll-indicator" aria-hidden="true">
+        <span data-i18n="hero.scroll">Ниже</span>
+        <div class="hero__scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- [I18N] Чипы жанров переведены на русский по умолчанию и связаны с ключами genre.* -->
+    <section class="section catalog" id="catalog">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-kicker" data-i18n="catalog.kicker">01 / Свежий завоз</p>
+            <h2 class="section-title" data-i18n-html="catalog.title">Что сейчас <em>на полке</em></h2>
+          </div>
+          <p class="section-desc" data-i18n-html="catalog.desc">
+            Двенадцать пластинок из последней поездки. Каждую помыли, поставили на иглу
+            от&nbsp;начала до&nbsp;конца и&nbsp;переложили в&nbsp;свежий антистатический пакет.
+            Жми «Слушать» на любой карточке, чтобы поймать настроение.
+          </p>
+        </div>
+
+        <div class="catalog__controls reveal" style="--delay: 0.08s">
+          <div class="filter-chips" id="genreFilters" role="tablist" aria-label="Фильтр по жанру" data-i18n-aria-label="catalog.filterAria">
+            <button class="chip is-active" type="button" role="tab" aria-selected="true" data-genre="all">
+              <span data-i18n="genre.all">Все</span> <span class="chip__count" data-count="all">12</span>
+            </button>
+            <button class="chip" type="button" role="tab" aria-selected="false" data-genre="jazz">
+              <span data-i18n="genre.jazz">Джаз</span> <span class="chip__count" data-count="jazz">3</span>
+            </button>
+            <button class="chip" type="button" role="tab" aria-selected="false" data-genre="rock">
+              <span data-i18n="genre.rock">Рок</span> <span class="chip__count" data-count="rock">3</span>
+            </button>
+            <button class="chip" type="button" role="tab" aria-selected="false" data-genre="electronic">
+              <span data-i18n="genre.electronic">Электроника</span> <span class="chip__count" data-count="electronic">3</span>
+            </button>
+            <button class="chip" type="button" role="tab" aria-selected="false" data-genre="soul">
+              <span data-i18n="genre.soul">Соул</span> <span class="chip__count" data-count="soul">3</span>
+            </button>
+          </div>
+
+          <div class="sort-wrap">
+            <label class="sort-label" for="sortSelect" data-i18n="catalog.sortLabel">Порядок</label>
+            <div class="select-box">
+              <select id="sortSelect" class="sort-select" aria-label="Сортировать каталог" data-i18n-aria-label="catalog.sortAria">
+                <option value="featured" data-i18n="catalog.sortFeatured">Как расставили мы</option>
+                <option value="price-asc" data-i18n="catalog.sortPriceAsc">Сначала подешевле</option>
+                <option value="price-desc" data-i18n="catalog.sortPriceDesc">Сначала самые редкие</option>
+                <option value="year-asc" data-i18n="catalog.sortYearAsc">Сначала старые записи</option>
+                <option value="year-desc" data-i18n="catalog.sortYearDesc">Сначала поздние годы</option>
+              </select>
+              <svg class="select-arrow" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="catalog__meta-bar">
+          <span id="catalogResultCount" aria-live="polite">В подборке 12 пластинок</span>
+          <span class="catalog__hint" data-i18n="catalog.hint">Поводи мышкой по обложке — она слегка наклонится</span>
+        </div>
+
+        <div class="catalog__grid" id="catalogGrid"></div>
+      </div>
+    </section>
+
+    <section class="section collections" id="collections">
+      <div class="container">
+        <div class="section-head section-head--row reveal">
+          <div>
+            <p class="section-kicker" data-i18n="collections.kicker">02 / Собраны по настроению</p>
+            <h2 class="section-title" data-i18n-html="collections.title">Тематические <em>полки</em></h2>
+          </div>
+
+          <div class="collections__nav" aria-label="Управление лентой коллекций" data-i18n-aria-label="collections.navAria">
+            <button class="circle-btn" id="colPrev" type="button" aria-label="Предыдущие полки" data-i18n-aria-label="collections.prevAria">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M13 4l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <button class="circle-btn" id="colNext" type="button" aria-label="Следующие полки" data-i18n-aria-label="collections.nextAria">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M7 4l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="collections__viewport">
+        <div class="collections__track" id="collectionsTrack" tabindex="0" aria-label="Горизонтальная лента полок" data-i18n-aria-label="collections.trackAria"></div>
+      </div>
+
+      <div class="container">
+        <div class="collections__progress" aria-hidden="true">
+          <div class="collections__progress-bar" id="collectionsProgress"></div>
+        </div>
+        <p class="collections__caption" data-i18n="collections.caption">Тяни ленту мышью, жми стрелки или листай пальцем — вертикальная прокрутка страницы работает как обычно</p>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="about__parallax-disc" id="aboutParallaxDisc" aria-hidden="true"></div>
+      <div class="about__parallax-glow" id="aboutParallaxGlow" aria-hidden="true"></div>
+
+      <div class="container about__inner">
+        <div class="about__left">
+          <p class="section-kicker reveal" data-i18n="about.kicker">03 / Кто мы вообще</p>
+          <blockquote class="about__manifesto reveal-lines" data-i18n-html="about.manifesto">
+            <span>«Не&nbsp;магазин,</span>
+            <span>а&nbsp;чьи-то любимые</span>
+            <span><em>пластинки</em>.»</span>
+          </blockquote>
+          <p class="about__sign reveal" style="--delay: 0.2s" data-i18n-html="about.sign">
+            — Начали в&nbsp;маленькой комнате с&nbsp;усилителем и&nbsp;двумя полками, 2021
+          </p>
+        </div>
+
+        <div class="about__right">
+          <p class="about__text about__text--lead reveal" data-i18n-html="about.text1">
+            NOCTURNE вырос из обычной привычки: искать по&nbsp;барахолкам и&nbsp;небольшим
+            европейским лавкам пластинки, которые не стыдно поставить друзьям в&nbsp;два часа ночи.
+            Без витрин с&nbsp;сотнями случайных дисков, где&nbsp;нужное теряется за&nbsp;десятком шумных обложек.
+          </p>
+
+          <p class="about__text reveal" style="--delay: 0.1s" data-i18n-html="about.text2">
+            Пару раз в&nbsp;месяц мы перебираем частные коробки из&nbsp;Европы и&nbsp;Японии
+            и&nbsp;оставляем совсем немного: старые моно-прессы, редкие двойники на&nbsp;45 оборотов
+            и&nbsp;честные переиздания с&nbsp;аналоговой ленты. Если пластинка скучная или шуршит
+            больше, чем&nbsp;поёт — она просто не попадает на&nbsp;сайт.
+          </p>
+
+          <p class="about__text reveal" style="--delay: 0.18s" data-i18n-html="about.text3">
+            Перед отправкой каждый диск проходит мойку и&nbsp;нормальное живое прослушивание.
+            Внутри короба лежит короткая записка с&nbsp;реальным состоянием винила и&nbsp;конверта,
+            а&nbsp;сам угол коробки усилен так, чтобы доехал даже через половину страны.
+          </p>
+
+          <div class="about__metrics reveal" style="--delay: 0.24s">
+            <div class="metric">
+              <span class="metric__num">412</span>
+              <span class="metric__label" data-i18n-html="about.metric1Label">дисков уже уехало в&nbsp;новые фонотеки</span>
+            </div>
+            <div class="metric">
+              <span class="metric__num">34</span>
+              <span class="metric__label" data-i18n-html="about.metric2Label">города и&nbsp;страны, куда доезжали наши короба</span>
+            </div>
+            <div class="metric">
+              <span class="metric__num">0</span>
+              <span class="metric__label" data-i18n-html="about.metric3Label">случайных релизов ради количества</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reviews" id="reviews">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-kicker" data-i18n="reviews.kicker">04 / Из переписок</p>
+            <h2 class="section-title" data-i18n-html="reviews.title">Что пишут <em>после распаковки</em></h2>
+          </div>
+          <p class="section-desc" data-i18n-html="reviews.desc">
+            Несколько строк от тех, кто уже ставил наши пластинки дома — вечером, без фона и&nbsp;спешки.
+          </p>
+        </div>
+
+        <div class="reviews__grid" id="reviewsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section contacts" id="contacts">
+      <div class="container contacts__grid">
+        <!-- Левая колонка: контактная форма -->
+        <div class="contacts__panel reveal">
+          <p class="section-kicker" data-i18n="contacts.kicker">05 / Найти конкретный диск</p>
+          <h2 class="section-title contacts__title" data-i18n-html="contacts.title">Ищешь что-то <em>редкое?</em></h2>
+          <p class="contacts__lead" data-i18n-html="contacts.lead">
+            Черкни название альбома или просто расскажи, что хочется послушать —
+            поищем по&nbsp;знакомым архивам, снимем живое фото конверта при&nbsp;лампе
+            и&nbsp;подскажем, стоит&nbsp;ли гоняться именно за&nbsp;этим прессом.
+          </p>
+
+          <form class="form" id="contactForm" novalidate>
+            <div class="form__row">
+              <div class="field">
+                <label class="field__label" for="contactName" data-i18n="contacts.nameLabel">Как зовут</label>
+                <input
+                  class="field__input"
+                  id="contactName"
+                  name="name"
+                  type="text"
+                  placeholder="Лёша"
+                  data-i18n-placeholder="contacts.namePlaceholder"
+                  autocomplete="name"
+                  required
+                />
+                <span class="field__error" id="contactNameError" aria-live="polite"></span>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="contactEmail" data-i18n="contacts.emailLabel">Почта для ответа</label>
+                <input
+                  class="field__input"
+                  id="contactEmail"
+                  name="email"
+                  type="email"
+                  placeholder="you@domain.com"
+                  data-i18n-placeholder="contacts.emailPlaceholder"
+                  autocomplete="email"
+                  required
+                />
+                <span class="field__error" id="contactEmailError" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="contactMessage" data-i18n="contacts.messageLabel">Что ищешь</label>
+              <textarea
+                class="field__input field__textarea"
+                id="contactMessage"
+                name="message"
+                rows="4"
+                placeholder="Например: японский пресс Miles Davis, год не важен, лишь бы конверт был живой..."
+                data-i18n-placeholder="contacts.messagePlaceholder"
+                required
+              ></textarea>
+              <span class="field__error" id="contactMessageError" aria-live="polite"></span>
+            </div>
+
+            <div class="form__footer">
+              <button class="btn btn--primary" type="submit" id="contactSubmit">
+                <span data-i18n="contacts.submit">Написать нам</span>
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path d="M4 10h12M11 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <span class="form__status" id="contactStatus" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+        </div>
+
+        <aside class="contacts__aside">
+          <div class="newsletter-card reveal" style="--delay: 0.1s">
+            <div class="newsletter-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40" width="34" height="34" fill="none">
+                <circle cx="20" cy="20" r="18" stroke="#F5A623" stroke-width="1.1" stroke-opacity="0.65" />
+                <circle cx="20" cy="20" r="12" stroke="#EDEDED" stroke-width="0.7" stroke-opacity="0.25" />
+                <circle cx="20" cy="20" r="5" fill="#F5A623" />
+                <circle cx="20" cy="20" r="1.4" fill="#0D0D0F" />
+              </svg>
+            </div>
+            <p class="newsletter-card__kicker" data-i18n="newsletter.kicker">Письмо раз в две недели</p>
+            <h3 class="newsletter-card__title" data-i18n="newsletter.title">Новые поступления по пятницам</h3>
+            <p class="newsletter-card__text" data-i18n-html="newsletter.text">
+              Прилетает в&nbsp;22:00 — короткий список свежих пластинок до&nbsp;того, как&nbsp;они
+              появятся на&nbsp;витрине. Без лишнего шума и&nbsp;скидочных баннеров.
+            </p>
+
+            <form class="newsletter-form" id="newsletterForm" novalidate>
+              <div class="newsletter-form__group">
+                <input
+                  class="field__input"
+                  id="newsletterEmail"
+                  type="email"
+                  placeholder="Твоя почта"
+                  data-i18n-placeholder="newsletter.emailPlaceholder"
+                  autocomplete="email"
+                  aria-label="Email для подписки на новые поступления"
+                  data-i18n-aria-label="newsletter.emailAria"
+                  required
+                />
+                <button class="btn btn--primary btn--compact" type="submit" data-i18n="newsletter.submit">Подписаться</button>
+              </div>
+              <span class="field__error" id="newsletterError" aria-live="polite"></span>
+              <span class="form__status" id="newsletterStatus" role="status" aria-live="polite"></span>
+            </form>
+          </div>
+
+          <div class="studio-info reveal" style="--delay: 0.18s">
+            <div class="studio-info__item">
+              <span class="studio-info__label" data-i18n="studio.emailLabel">Почта</span>
+              <a href="mailto:hello@nocturne-records.example" class="studio-info__value">hello@nocturne-records.example</a>
+            </div>
+            <div class="studio-info__item">
+              <span class="studio-info__label" data-i18n="studio.visitLabel">Заглянуть послушать</span>
+              <span class="studio-info__value" data-i18n="studio.visitValue">Москва, ул. Покровка, 28 · ср–вс, 14:00–23:00</span>
+            </div>
+            <div class="studio-info__item">
+              <span class="studio-info__label" data-i18n="studio.telegramLabel">Telegram</span>
+              <span class="studio-info__value">@nocturnerecords</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a href="#hero" class="logo" aria-label="NOCTURNE Records">
+            <span class="logo__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="24" height="24" fill="none">
+                <circle cx="16" cy="16" r="14.5" stroke="currentColor" stroke-width="1.2" />
+                <circle cx="16" cy="16" r="9.5" stroke="currentColor" stroke-width="0.6" stroke-opacity="0.45" />
+                <circle cx="16" cy="16" r="4" fill="#F5A623" />
+                <circle cx="16" cy="16" r="1.2" fill="#0D0D0F" />
+              </svg>
+            </span>
+            <span class="logo__wordmark">
+              <span class="logo__name">NOCTURNE</span>
+              <span class="logo__sub">Records</span>
+            </span>
+          </a>
+          <p class="footer__tagline" data-i18n="footer.tagline">
+            Не магазин, а любимая полка. Редкий винил, который хочется крутить ночами.
+          </p>
+        </div>
+
+        <nav class="footer__nav" aria-label="Навигация в подвале" data-i18n-aria-label="footer.navAria">
+          <a href="#catalog" data-i18n="nav.catalog">Каталог</a>
+          <a href="#collections" data-i18n="nav.collections">Полки</a>
+          <a href="#about" data-i18n="nav.about">О нас</a>
+          <a href="#reviews" data-i18n="nav.reviews">Отзывы</a>
+          <a href="#contacts" data-i18n="nav.contacts">Связаться</a>
+        </nav>
+
+        <div class="footer__socials" aria-label="Социальные сети" data-i18n-aria-label="footer.socialsAria">
+          <a href="#contacts" class="social-link" aria-label="Telegram">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 2L11 13" />
+              <path d="M22 2l-7 20-4-9-9-4 20-7z" />
+            </svg>
+          </a>
+          <a href="#contacts" class="social-link" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+          <a href="#contacts" class="social-link" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="4" />
+              <polygon points="10,9 15,12 10,15" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+          <a href="#contacts" class="social-link" aria-label="Полка релизов" data-i18n-aria-label="footer.releasesAria">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9.5" />
+              <circle cx="12" cy="12" r="2.8" />
+              <path d="M12 5.5a6.5 6.5 0 0 1 6.5 6.5" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <!-- [I18N] Год вынесен за пределы переводимого span, чтобы #currentYear не затирался -->
+        <p>© <span id="currentYear">2026</span> <span data-i18n="footer.copyright">NOCTURNE Records. Портфолио-проект.</span></p>
+        <p class="footer__bottom-note" data-i18n="footer.note">Сделано вручную · HTML / CSS / ES6+</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="backdrop" id="cartBackdrop" aria-hidden="true"></div>
+  <aside
+    class="cart-drawer"
+    id="cartDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cartDrawerTitle"
+    aria-hidden="true"
+  >
+    <div class="cart-drawer__head">
+      <div>
+        <h2 class="cart-drawer__title" id="cartDrawerTitle" data-i18n="cart.title">Стопка на вынос</h2>
+        <p class="cart-drawer__subtitle" id="cartDrawerSubtitle">0 пластинок</p>
+      </div>
+      <button class="icon-close" id="cartClose" type="button" aria-label="Закрыть корзину" data-i18n-aria-label="cart.closeAria">
+        <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M5 5l10 10M15 5L5 15" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="cart-shipping" id="cartShipping">
+      <div class="cart-shipping__text" id="cartShippingText">
+        Бесплатно привезём заказы от 15 000 ₽
+      </div>
+      <div class="cart-shipping__track">
+        <div class="cart-shipping__fill" id="cartShippingFill"></div>
+      </div>
+    </div>
+
+    <div class="cart-drawer__body" id="cartItems">
+    </div>
+
+    <div class="cart-drawer__footer" id="cartFooter">
+      <div class="cart-totals">
+        <div class="cart-totals__row">
+          <span data-i18n="cart.shippingLabel">Доставка</span>
+          <span id="cartShippingCost">—</span>
+        </div>
+        <div class="cart-totals__row cart-totals__row--grand">
+          <span data-i18n="cart.totalLabel">Итого</span>
+          <span id="cartTotalPrice">0 ₽</span>
+        </div>
+      </div>
+
+      <button class="btn btn--primary btn--full" id="openCheckoutBtn" type="button">
+        <span data-i18n="cart.checkoutBtn">Оформить заказ</span>
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M4 10h12M11 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+
+      <button class="cart-clear-btn" id="clearCartBtn" type="button" data-i18n="cart.clearBtn">Убрать всё из корзины</button>
+    </div>
+  </aside>
+
+  <!-- ======================== МОДАЛЬНОЕ ОКНО ЗАКАЗА ======================== -->
+  <div class="modal-overlay" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" aria-hidden="true">
+    <div class="modal modal--wide">
+      <button class="icon-close modal__close" id="checkoutClose" type="button" aria-label="Закрыть окно оформления" data-i18n-aria-label="checkout.closeAria">
+        <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M5 5l10 10M15 5L5 15" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <!-- Шаг 1: Форма -->
+      <div class="modal__content" id="checkoutFormView">
+        <p class="section-kicker" data-i18n="checkout.kicker">Почти готово</p>
+        <h2 class="modal__title" id="checkoutTitle" data-i18n-html="checkout.title">Оформление <em>заказа</em></h2>
+        <p class="modal__note" data-i18n="checkout.demoNote">
+          Демо-режим для портфолио: деньги никуда не списываются, письма не уходят.
+        </p>
+
+        <div class="checkout-summary" id="checkoutSummary"></div>
+
+        <form class="form checkout-form" id="checkoutForm" novalidate>
+          <!-- Блок 1: Получатель -->
+          <fieldset class="form-group">
+            <legend class="form-group__legend" data-i18n="checkout.step1">1. Кому отдадим короб</legend>
+
+            <div class="field">
+              <label class="field__label" for="orderName" data-i18n="checkout.nameLabel">ФИО</label>
+              <input
+                class="field__input"
+                id="orderName"
+                type="text"
+                placeholder="Дмитрий Волков"
+                data-i18n-placeholder="checkout.namePlaceholder"
+                autocomplete="name"
+                required
+              />
+              <span class="field__error" id="orderNameError" aria-live="polite"></span>
+            </div>
+
+            <div class="form__row">
+              <div class="field">
+                <label class="field__label" for="orderPhone" data-i18n="checkout.phoneLabel">Телефон</label>
+                <input
+                  class="field__input"
+                  id="orderPhone"
+                  type="tel"
+                  inputmode="tel"
+                  placeholder="+7 (999) 123-45-67"
+                  data-i18n-placeholder="checkout.phonePlaceholder"
+                  autocomplete="tel"
+                  required
+                />
+                <span class="field__error" id="orderPhoneError" aria-live="polite"></span>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="orderEmail" data-i18n="checkout.emailLabel">Эл. почта</label>
+                <input
+                  class="field__input"
+                  id="orderEmail"
+                  type="email"
+                  placeholder="dmitry@domain.com"
+                  data-i18n-placeholder="checkout.emailPlaceholder"
+                  autocomplete="email"
+                  required
+                />
+                <span class="field__error" id="orderEmailError" aria-live="polite"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-group">
+            <legend class="form-group__legend" data-i18n="checkout.step2">2. Как доставить</legend>
+
+            <div class="radio-grid radio-grid--3">
+              <label class="radio-card">
+                <input class="radio-card__input" type="radio" name="deliveryMethod" value="courier" checked />
+                <span class="radio-card__box">
+                  <span class="radio-card__title" data-i18n="checkout.deliveryCourier">Курьером</span>
+                  <span class="radio-card__desc" data-i18n="checkout.deliveryCourierDesc">650 ₽ · от 15 000 ₽ бесплатно</span>
+                </span>
+              </label>
+
+              <label class="radio-card">
+                <input class="radio-card__input" type="radio" name="deliveryMethod" value="pickup" />
+                <span class="radio-card__box">
+                  <span class="radio-card__title" data-i18n="checkout.deliveryPickup">Самовывоз</span>
+                  <span class="radio-card__desc" data-i18n="checkout.deliveryPickupDesc">Бесплатно · Покровка, 28</span>
+                </span>
+              </label>
+
+              <label class="radio-card">
+                <input class="radio-card__input" type="radio" name="deliveryMethod" value="post" />
+                <span class="radio-card__box">
+                  <span class="radio-card__title" data-i18n="checkout.deliveryPost">Почтой</span>
+                  <span class="radio-card__desc" data-i18n="checkout.deliveryPostDesc">450 ₽ · жёсткий короб</span>
+                </span>
+              </label>
+            </div>
+            <span class="field__error" id="deliveryMethodError" aria-live="polite"></span>
+
+            <div class="pickup-note" id="pickupInfoNote" hidden data-i18n-html="checkout.pickupNote">
+              <strong>Ждём в комнате прослушивания:</strong>
+              Москва, ул. Покровка, 28 (ср–вс, 14:00–23:00). Перед приездом можно
+              спокойно прогнать пластинки на нашем вертаке.
+            </div>
+          </fieldset>
+
+          <fieldset class="form-group" id="addressFieldsWrap">
+            <legend class="form-group__legend" data-i18n="checkout.step3">3. Куда везти</legend>
+
+            <div class="form__row">
+              <div class="field">
+                <label class="field__label" for="orderCity" data-i18n="checkout.cityLabel">Город</label>
+                <div class="select-box select-box--full">
+                  <select class="field__input field__select" id="orderCity" required>
+                    <option value="" data-i18n="checkout.cityPlaceholder">Выберите город</option>
+                  </select>
+                  <svg class="select-arrow" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <span class="field__error" id="orderCityError" aria-live="polite"></span>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="orderDistrict" data-i18n="checkout.districtLabel">Район</label>
+                <div class="select-box select-box--full">
+                  <select class="field__input field__select" id="orderDistrict" disabled required>
+                    <option value="" data-i18n="checkout.districtWaitCity">Сначала выберите город</option>
+                  </select>
+                  <svg class="select-arrow" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <span class="field__error" id="orderDistrictError" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="orderStreet" data-i18n="checkout.streetLabel">Улица</label>
+              <div class="select-box select-box--full">
+                <select class="field__input field__select" id="orderStreet" disabled required>
+                  <option value="" data-i18n="checkout.streetWaitDistrict">Сначала выберите район</option>
+                </select>
+                <svg class="select-arrow" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <span class="field__error" id="orderStreetError" aria-live="polite"></span>
+            </div>
+
+            <div class="form__row form__row--triple">
+              <div class="field">
+                <label class="field__label" for="orderHouse" data-i18n="checkout.houseLabel">Дом</label>
+                <input
+                  class="field__input"
+                  id="orderHouse"
+                  type="text"
+                  placeholder="14 к. 2"
+                  data-i18n-placeholder="checkout.housePlaceholder"
+                  autocomplete="address-line2"
+                  required
+                />
+                <span class="field__error" id="orderHouseError" aria-live="polite"></span>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="orderApartment" data-i18n="checkout.apartmentLabel">Квартира</label>
+                <input
+                  class="field__input"
+                  id="orderApartment"
+                  type="text"
+                  placeholder="48"
+                />
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="orderPostal" data-i18n="checkout.postalLabel">Индекс</label>
+                <input
+                  class="field__input"
+                  id="orderPostal"
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="6"
+                  placeholder="101000"
+                  autocomplete="postal-code"
+                />
+                <span class="field__hint" id="postalHint" data-i18n="checkout.postalOptional">Необязательно</span>
+                <span class="field__error" id="orderPostalError" aria-live="polite"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-group">
+            <legend class="form-group__legend" data-i18n="checkout.step4">4. Оплата и пара слов курьеру</legend>
+
+            <div class="radio-grid radio-grid--2">
+              <label class="radio-card">
+                <input class="radio-card__input" type="radio" name="paymentMethod" value="card" checked />
+                <span class="radio-card__box">
+                  <span class="radio-card__title" data-i18n="checkout.paymentCard">Картой онлайн</span>
+                  <span class="radio-card__desc" data-i18n="checkout.paymentCardDesc">Сразу закрепим пластинки за тобой</span>
+                </span>
+              </label>
+
+              <label class="radio-card">
+                <input class="radio-card__input" type="radio" name="paymentMethod" value="cash" />
+                <span class="radio-card__box">
+                  <span class="radio-card__title" data-i18n="checkout.paymentCash">При получении</span>
+                  <span class="radio-card__desc" data-i18n="checkout.paymentCashDesc">Картой или наличными курьеру</span>
+                </span>
+              </label>
+            </div>
+            <span class="field__error" id="paymentMethodError" aria-live="polite"></span>
+
+            <div class="field">
+              <label class="field__label" for="orderComment" data-i18n="checkout.commentLabel">Комментарий курьеру</label>
+              <textarea
+                class="field__input field__textarea"
+                id="orderComment"
+                rows="2"
+                placeholder="Код домофона, удобное окно вечером или просьба не звонить в дверь..."
+                data-i18n-placeholder="checkout.commentPlaceholder"
+              ></textarea>
+            </div>
+          </fieldset>
+
+          <button class="btn btn--primary btn--full" id="checkoutSubmit" type="submit">
+            <span id="checkoutSubmitText" data-i18n="checkout.submit">Подтвердить заказ</span>
+          </button>
+        </form>
+      </div>
+
+      <div class="modal__success" id="checkoutSuccessView" hidden>
+        <div class="success-disc" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="58" height="58" fill="none">
+            <circle cx="32" cy="32" r="29" stroke="#F5A623" stroke-width="1.4" />
+            <circle cx="32" cy="32" r="21" stroke="#EDEDED" stroke-opacity="0.2" stroke-width="1" />
+            <circle cx="32" cy="32" r="13" fill="#6E1F2A" />
+            <path d="M26 32.5l4.2 4.2 8.2-9" stroke="#FFB84D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <p class="section-kicker" data-i18n="checkout.successKicker">Всё зафиксировали</p>
+        <h2 class="modal__title" data-i18n-html="checkout.successTitle">Пластинки <em>отложены</em></h2>
+        <!-- [I18N] Текст разбит на span вокруг dynamic strong, чтобы смена языка не затирала данные заказа -->
+        <p class="modal__success-text">
+          <span data-i18n="checkout.successThanks">Спасибо,</span> <strong id="successCustomerName"></strong>.
+          <span data-i18n="checkout.successOrderNumLabel">Номер заказа —</span>
+          <strong class="order-number" id="successOrderNumber">#NCT-0000</strong>.
+          <span data-i18n="checkout.successCopyLabel">Копия улетела бы на</span> <strong id="successCustomerEmail"></strong>
+          <span data-i18n="checkout.successDemoTail">(демо-заглушка).</span>
+        </p>
+        <div class="success-details" id="successOrderDetails"></div>
+        <button class="btn btn--primary" id="successDoneBtn" type="button" data-i18n="checkout.successDone">Вернуться к пластинкам</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
