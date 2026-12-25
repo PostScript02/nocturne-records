@@ -81,3 +81,12 @@ Open `index.html` in a browser, or run it with **Live Server** in VS Code.
 Made with ♥ for people who listen to albums all the way through.
 
 </div>
+
+---
+
+## Contact
+
+Want a website like this? Contact me:
+
+**Email:** [postscript002@gmail.com](https://mail.google.com/mail/?view=cm&fs=1&to=postscript002@gmail.com) <br>
+**Telegram:** [@PostScript02](https://t.me/PostScript02)
